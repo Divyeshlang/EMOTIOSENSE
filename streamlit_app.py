@@ -47,15 +47,25 @@ st.markdown(
     """
     <style>
     /* Global theme overrides */
-    .stApp {
-        background-color: #070A12;
-        color: #EEF2FF;
+    .stApp, [data-testid="stAppViewContainer"] {
+        background-color: #070A12 !important;
+        color: #EEF2FF !important;
+    }
+
+    header[data-testid="stHeader"] {
+        background-color: rgba(7, 10, 18, 0.85) !important;
+        backdrop-filter: blur(8px);
+    }
+
+    section[data-testid="stSidebar"] {
+        background-color: #0D1322 !important;
+        border-right: 1px solid #1E2D47;
     }
 
     /* Metrics and cards styling */
     div[data-testid="stMetric"] {
-        background: #111827;
-        border: 1px solid #1E2D47;
+        background: #111827 !important;
+        border: 1px solid #1E2D47 !important;
         padding: 16px 20px;
         border-radius: 12px;
         box-shadow: 0 4px 12px rgba(0,0,0,0.3);
@@ -70,6 +80,21 @@ st.markdown(
     div[data-testid="stMetricValue"] div {
         color: #EEF2FF !important;
         font-weight: 700;
+    }
+
+    /* Forms, expanders, and tabs */
+    div[data-testid="stForm"], div[data-testid="stExpander"] {
+        background: #111827 !important;
+        border: 1px solid #1E2D47 !important;
+        border-radius: 12px;
+    }
+
+    button[data-baseweb="tab"] {
+        color: #94A3B8 !important;
+        font-weight: 600;
+    }
+    button[data-baseweb="tab"][aria-selected="true"] {
+        color: #EEF2FF !important;
     }
 
     /* Custom cards */
