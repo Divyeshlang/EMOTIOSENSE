@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090e1a">
+  <title>BurnoutShield · Behavioral wellbeing</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <main id="auth-view" class="auth-layout">
+    <section class="brand-panel">
+      <div class="brand-mark">◈</div>
+      <p class="eyebrow">BEHAVIORAL AI FOR WORKPLACE WELLBEING</p>
+      <h1>BurnoutShield</h1>
+      <p class="brand-copy">Understand behavioral patterns over time and make space for healthier work.</p>
+      <div class="privacy-note"><span class="pulse-dot"></span><div><strong>Private by design</strong><br><span>No raw keys or typed text are stored.</span></div></div>
+    </section>
+    <section class="auth-card">
+      <div class="auth-heading"><p class="eyebrow">WELCOME</p><h2 id="auth-title">Sign in to your account</h2><p id="auth-subtitle">Continue to your wellbeing dashboard.</p></div>
+      <div class="role-tabs" role="tablist" aria-label="Account type">
+        <button class="role-tab active" data-role="employee" role="tab">Employee</button>
+        <button class="role-tab" data-role="admin" role="tab">Admin</button>
+        <button class="role-tab" data-role="guest" role="tab">Personal</button>
+      </div>
+      <form id="login-form" class="form-stack">
+        <label id="company-wrap" class="field hidden">Company<select id="company"><option value="">Choose your company</option></select></label>
+        <label id="username-wrap" class="field">Username<input id="username" autocomplete="username" placeholder="Your username" required></label>
+        <label id="password-wrap" class="field">Password<input id="password" type="password" autocomplete="current-password" placeholder="Your password" required></label>
+        <label id="guest-wrap" class="field hidden">Display name<input id="guest-name" autocomplete="name" placeholder="How should we address you?"></label>
+        <button id="login-submit" class="button primary full" type="submit">Sign in</button>
+      </form>
+      <div class="auth-links"><button id="show-employee-register" class="text-button">Register with an invite key</button><button id="show-admin-register" class="text-button">Register a company</button></div>
+      <div id="register-panel" class="register-panel hidden">
+        <div class="register-top"><h3 id="register-title">Create an account</h3><button id="close-register" class="icon-button" aria-label="Close registration">×</button></div>
+        <form id="register-form" class="form-stack"></form>
+      </div>
+      <p id="demo-hint" class="demo-hint">Demo: employee <b>alice</b> / <b>emp123</b> · admin <b>DemoCorp</b>, <b>admin</b> / <b>admin123</b></p>
+    </section>
+  </main>
+
+  <div id="app-view" class="app-shell hidden">
+    <aside class="sidebar">
+      <a class="side-brand" href="#"><span class="brand-mark small">◈</span><span>BurnoutShield</span></a>
+      <div class="side-label">WORKSPACE</div>
+      <nav id="nav-list" class="nav-list">
+        <button class="nav-item active" data-page="dashboard"><span>▦</span>Dashboard</button>
+        <button class="nav-item" data-page="alerts"><span>♢</span>Alerts</button>
+        <button class="nav-item" data-page="settings"><span>⚙</span>Settings</button>
+      </nav>
+      <div class="sidebar-footer"><div class="connection-state"><span class="pulse-dot"></span>Web app connected</div><div class="privacy-mini">Monitoring runs only while this browser page is open.</div></div>
+    </aside>
+    <section class="main-column">
+      <header class="topbar"><div class="mobile-brand"><span class="brand-mark small">◈</span> BurnoutShield</div><div id="page-title" class="page-title">My Dashboard</div><div class="top-actions"><button class="button ghost export-button">Export</button><div class="user-chip"><span id="avatar" class="avatar">U</span><span id="user-name">User</span></div><button id="logout-button" class="button ghost">Log out</button></div></header>
+      <div id="page-content" class="page-content"></div>
+    </section>
+  </div>
+  <dialog id="detail-dialog" class="detail-dialog"><div class="dialog-head"><div><p class="eyebrow">EMPLOYEE DETAIL</p><h2 id="detail-name">Employee</h2></div><button id="close-detail" class="icon-button" aria-label="Close">×</button></div><div id="detail-content"></div></dialog>
+  <dialog id="export-dialog" class="detail-dialog"><div class="dialog-head"><div><p class="eyebrow">REPORTS</p><h2>Export risk history</h2></div><button id="close-export" class="icon-button" aria-label="Close">×</button></div><p class="subtle">Export the last 30 days of your account's risk history.</p><div class="button-row"><button id="export-csv" class="button primary">Download CSV</button><button id="export-html" class="button ghost">Download HTML report</button></div></dialog>
+  <script src="/static/app.js" defer></script>
+</body>
+</html>

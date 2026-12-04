@@ -311,9 +311,10 @@ def save_risk_record(user_id: int, risk_score: float, features: dict):
     conn = get_connection()
     try:
         c = conn.cursor()
-        c.execute("""INSERT INTO risk_records (user_id, risk_score, risk_level, features)
-                     VALUES (?,?,?,?)""",
-                  (user_id, risk_score, level, json.dumps(features)))
+        c.execute("""INSERT INTO risk_records
+                     (user_id, risk_score, risk_level, features, recorded_at)
+                     VALUES (?,?,?,?,?)""",
+                  (user_id, risk_score, level, json.dumps(features), datetime.now()))
         if risk_score >= 60:
             msg = ("🔴 High burnout risk! Please take immediate action."
                    if risk_score >= 80 else
@@ -354,7 +355,7 @@ def get_risk_history(user_id: int, days: int = 7) -> List[Dict]:
         since = datetime.now() - timedelta(days=days)
         c = conn.cursor()
         c.execute("""SELECT * FROM risk_records WHERE user_id=? AND recorded_at>=?
-                     ORDER BY recorded_at ASC""", (user_id, since))
+                     ORDER BY recorded_at ASC, id ASC""", (user_id, since))
         return [dict(r) for r in c.fetchall()]
     finally:
         conn.close()
@@ -365,7 +366,7 @@ def get_latest_risk(user_id: int) -> Optional[Dict]:
     try:
         c = conn.cursor()
         c.execute("""SELECT * FROM risk_records WHERE user_id=?
-                     ORDER BY recorded_at DESC LIMIT 1""", (user_id,))
+                     ORDER BY recorded_at DESC, id DESC LIMIT 1""", (user_id,))
         r = c.fetchone()
         return dict(r) if r else None
     finally:
@@ -383,7 +384,7 @@ def get_company_employees(company_id: int) -> List[Dict]:
                      FROM users u
                      LEFT JOIN (
                          SELECT user_id, risk_score, risk_level, recorded_at,
-                                ROW_NUMBER() OVER (PARTITION BY user_id ORDER BY recorded_at DESC) rn
+                                ROW_NUMBER() OVER (PARTITION BY user_id ORDER BY recorded_at DESC, id DESC) rn
                          FROM risk_records
                      ) r ON r.user_id=u.id AND r.rn=1
                      WHERE u.company_id=? AND u.role='employee'

@@ -8,3 +8,11 @@ venv/
 ENV/
 .idea/
 .vscode/
+.venv/
+
+# Local runtime data and secrets
+*.db
+*.sqlite
+*.sqlite3
+*.log
+.streamlit/secrets.toml
